@@ -1,12 +1,59 @@
 ---
 layout: page
 title: Property Investment BI
-description: A property investment dashboard to visualize losses and gains across properties
+description: End-to-end pipeline and dashboard for rental property income, expenses, NOI, and cash flow
 img: assets/img/select-property-management.png
 importance: 1
 category: work
 giscus_comments: false
+mermaid:
+  enabled: true
+  zoomable: true
 ---
+
+
+<p>
+  <a href="https://github.com/Abranum737/property-finance-pipeline">View the code on GitHub</a>
+</p>
+
+## Overview
+
+An end-to-end data pipeline and Tableau dashboard tracking the finances of five rental properties from 2022 to 2026. Ledgers from two accounting systems (Stessa and AppFolio) and bank exports, in four different layouts, are standardized, de-identified, modeled in dbt, and tested before they reach the dashboard.
+
+**Stack:** Python (pandas) · DuckDB · dbt Core · Tableau Public · GitHub
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Ledger exports<br/>Excel, 4 layouts] --> B[Python ingest<br/>standardize + combine]
+    B --> C[(DuckDB)]
+    C --> D[dbt staging<br/>types, cleanup]
+    D --> E[dbt intermediate<br/>assign properties]
+    E --> F[dbt marts<br/>star schema]
+    F --> G[Tableau dashboard]
+```
+
+## Data model
+
+A star schema built in dbt:
+
+- **fct_transactions**: one row per ledger transaction (about 1,600 rows), with a unique key and an `is_estimated` flag
+- **fct_property_monthly**: monthly totals by property and category, ready for the dashboard
+- **dim_property**: one row per house, combining hand-entered attributes with dates derived from the ledger (first rent, first management fee)
+- **dim_category**: maps each category to a profit-and-loss group (revenue, operating expense, debt service, capital expenditure) with flags for net operating income and cash flow
+- **dim_date**: calendar table for time-based analysis
+
+## Data quality and design decisions
+
+- **De-identification.** Tenant, contractor, and family names, street addresses, and account numbers were replaced before any data entered the repository. Property tax amounts were adjusted by 3–6% so they can't be matched to public county records.
+- **No double counting.** Owner payouts from the property manager are rent minus fees, so net operating income is built from gross rent, fees, and expenses, and payouts are kept only for reconciling against the bank.
+- **Estimated rows are labeled.** Months missing from the source exports were estimated from known payouts and the 10% management fee, and every estimated row is flagged so the dashboard can style it separately.
+- **Payee-to-property mapping.** Bank transactions without a property are assigned through a dbt seed, and a warning-level test tracks how many remain unassigned.
+- **Tested.** 33 dbt tests cover keys, accepted values, relationships between facts and dimensions, and unmapped categories.
+- **Predictable ingestion.** CSV parsing uses an explicit delimiter, so semicolons inside transaction notes can't break the load on any DuckDB version.
+
+## Interactive dashboard
 
 <!-- Property Investment Tableau Public Visualization -->
 <div class="row justify-content-center">
@@ -36,11 +83,7 @@ giscus_comments: false
     </div>
 </div>
 
-<h2>Interactive Property Investment Dashboard</h2>
-
-<p>This Tableau Public visualization offers a comprehensive view of property investment data across four distinct properties over a two-year period. The dashboard provides insights into various financial aspects of real estate investment, including income streams and expense categories.</p>
-
-<h3>How to Use:</h3>
+### How to use
 
 <ul>
   <li>Click on property names to filter data for individual or multiple properties</li>
@@ -48,18 +91,6 @@ giscus_comments: false
   <li>Use the category dropdown to focus on particular expense or income types</li>
   <li>Hover over data points for detailed information</li>
 </ul>
-
-<h3>Key Features:</h3>
-
-<ol>
-  <li><strong>Property Filter</strong>: Focus on individual properties or compare multiple properties simultaneously by selecting specific properties of interest.</li>
-
-  <li><strong>Time Period Selection</strong>: Selecting time periods allows for trend analysis and seasonal comparisons.</li>
-   
-  <li><strong>Category Breakdown</strong>: Category selection enables a granular analysis of different financial categories affecting property performance.</li>
-</ol>
-
-<p>This interactive tool is designed to provide valuable insights for property investors, managers, and analysts, offering a dynamic way to explore and understand property investment performance over time.</p>
 
 <style>
     .tableau-container {

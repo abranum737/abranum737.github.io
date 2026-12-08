@@ -1,35 +1,59 @@
 ---
 layout: page
 title: Artistic Projects
-description: Showcase of artistic projects I have worked on
-img: assets/img/tiger-drawing.JPG
+description: Paintings with handmade frames, and digital illustration
+img: assets/img/hoya_sunrise.jpg
 importance: 1
 category: fun
 ---
 
-<p>Explore a diverse collection of digital artwork created using Adobe Illustrator, demonstrating a range of techniques and styles in vector graphics:</p>
-<h2>Mountain Accent Wall</h2>
+<p>A collection of my paintings, with frames I built myself, followed by digital artwork created in Adobe Illustrator.</p>
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/Room_mockup.png" title="Accent Wall" class="img-fluid rounded z-depth-1" width="70%" %}
+<h2>Paintings</h2>
+
+<h3>Bringer of Light</h3>
+
+<div class="row justify-content-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/bringer_of_light.jpg" title="Bringer of Light" alt="Painting of a lit candle on a candlestick against a dark background" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
-<p>This image showcases three mockups of a nature-themed accent wall, blending contemporary aesthetics with forest and mountain motifs.</p>
-
+<p>A single candle on a small candlestick, its flame the only light in a dark, quiet scene. Wax drips down the sides and the glow catches the base of the holder and the surface below.</p>
 <ul>
-    <li><strong>Concept:</strong> Evolution of a mountain-inspired accent wall design, demonstrating variations from naturalistic to minimalist styling.</li>
-    <li><strong>Key Elements:</strong>
-        <ul>
-            <li>Left image: Simplified mountain scene in shades of green</li>
-            <li>Top right: Enhanced version with wooden slat pattern and LED sun</li>
-            <li>Bottom right: Uniform wall color with an abstract circle pattern</li>
-        </ul>
-    </li>
+    <li><strong>Medium:</strong> oil</li>
 </ul>
 
-<p>These mockups illustrate how subtle changes in texture, lighting, and color complexity can alter the mood and style of an accent wall, catering to different design preferences.</p>
+<h3>Cleo and Osiris</h3>
+
+<div class="row justify-content-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        {% include figure.liquid loading="lazy" path="assets/img/cleo_and_osiris.jpg" title="Cleo and Osiris" alt="Portrait of two cats dressed as Cleopatra and Osiris, in a wooden frame" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+
+<p>A royal portrait of my cats, Cleo and Osiris, painted as their namesakes: Cleo as Cleopatra in a blue gown with a gold headdress and scarab, and Osiris in the white crown holding the crook and flail.</p>
+<ul>
+    <li><strong>Medium:</strong> oil</li>
+    <li><strong>Frame:</strong> handmade from poplar</li>
+</ul>
+
+<h3>Hoya Sunrise</h3>
+
+<div class="row justify-content-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        {% include figure.liquid loading="lazy" path="assets/img/hoya_sunrise.jpg" title="Hoya Sunrise" alt="Still life of a blooming hoya plant in a green pot, in a wooden frame" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+
+<p>A blooming Hoya 'Sunrise' in a green pot, its leaves shifting from green to deep red, with clusters of star-shaped flowers hanging from the vines.</p>
+<ul>
+    <li><strong>Medium:</strong> oil</li>
+    <li><strong>Frame:</strong> handmade from red oak</li>
+</ul>
+
+<h2>Digital Artwork</h2>
+
 
 <h2>Pathways for Cancer Theraputics</h2>
 
