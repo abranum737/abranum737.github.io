@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Anne Branum-Jiao",
-    "title": "Data Engineer",
+    "title": "Data & Analytics Engineer",
     "image": "",
     "email": "abranum7@gmail.com",
     "phone": "(210) 275-2797",
     "url": "https://www.linkedin.com/in/annebranumjiao",
-    "summary": "Data Engineer with a foundation in biomedical research, specializing in building and maintaining cloud data warehouses for high-volume digital marketing analytics. Experienced in designing dbt-driven data pipelines on Snowflake, architecting semantic layers for self-service business intelligence, and integrating agentic AI into engineering workflows to accelerate development and streamline natural language business analytics queries. Brings analytical rigor from 6+ years in preclinical cancer research and immunology, with proficiency in SQL, Python, Power BI, and modern data stack tooling. MS in Data Science from UT Austin (4.0 GPA).",
+    "summary": "Data and analytics engineer with a foundation in biomedical research. Builds cloud data warehouses and dbt pipelines on Snowflake, designs semantic layers and dashboards that business teams use for self-service analytics, and integrates agentic AI into data validation, monitoring, and development workflows. Brings analytical rigor from 6+ years of preclinical cancer and immunology research and five peer-reviewed publications. Proficient in SQL, Python, dbt, Snowflake, Airflow, Tableau, and Power BI. MS in Data Science from UT Austin (4.0 GPA).",
     "location": {
       "address": "",
       "postalCode": "",
@@ -29,6 +29,17 @@
   },
   "work": [
     {
+      "name": "IC2 Institute, University of Texas at Austin",
+      "position": "Research Professional (part-time)",
+      "url": "https://ic2.utexas.edu/",
+      "startDate": "2026-10-01",
+      "summary": "Data engineering and analysis for research reporting and grant work.",
+      "highlights": [
+        "Use AI agents to run reproducible analysis of data pipeline files and produce monthly reports for National Science Foundation stakeholders",
+        "Designed a machine learning model using reinforcement learning that lets social workers test policy changes before implementation"
+      ]
+    },
+    {
       "name": "Brightfire",
       "position": "Data Engineer",
       "url": "",
@@ -36,11 +47,11 @@
       "endDate": "2026-09-01",
       "summary": "Built and maintained a Snowflake data warehouse with dbt Cloud for a digital lead generation platform processing millions of daily events.",
       "highlights": [
-        "Designed a layered dbt architecture (staging → intermediate → mart → metrics) across 100+ models for revenue attribution, business analytics, and operational reporting",
+        "Designed a layered dbt architecture (staging → intermediate → mart → metrics) across 100+ models for revenue attribution, lead generation analytics, and operational reporting",
         "Architected Snowflake Semantic Views to give business teams self-service analytics with standardized metrics across revenue, traffic, conversion, and cost",
-        "Led migration of legacy Airflow DAGs to dbt, improving maintainability, test coverage, and lineage documentation",
-        "Integrated AI agents into data engineering workflows for code review, metric validation, and anomaly detection",
-        "Built Power BI dashboards, real-time web performance dashboards, and automated monitoring systems"
+        "Built Power BI dashboards, real-time web performance dashboards, and automated monitoring systems",
+        "Led migration of legacy Python pipelines and cron jobs to dbt, improving maintainability, test coverage, and lineage documentation; optimized Airflow DAGs for data ingestion from AWS",
+        "Integrated AI agents into data engineering workflows for code review, metric validation, and anomaly detection"
       ]
     },
     {
@@ -62,11 +73,11 @@
       "url": "https://www.mtem.com/",
       "startDate": "2021-12-01",
       "endDate": "2023-07-01",
-      "summary": "Oversaw lab notebook system integration, wrote IND filing, designed experiments, and analyzed datasets using various tools.",
+      "summary": "Led the lab's move to a centralized data system, wrote IND filing sections, designed experiments, and analyzed datasets.",
       "highlights": [
-        "Managed Benchling lab notebook system integration",
-        "Developed protocols and trained new lab personnel",
-        "Analyzed datasets using SQL, Python, R, and Prism"
+        "Led migration of Manufacturing, Discovery, Regulatory, and R&D teams from Box and Google Sheets to Benchling, a PostgreSQL-backed system of record; maintained entity-relationship diagrams for samples, antibodies, and compounds",
+        "Generated and analyzed fluorescent and live-cell microscopy, flow cytometry, and cell-based assay data",
+        "Developed protocols, trained new lab personnel, and analyzed datasets using SQL, Python, R, and Prism"
       ]
     },
     {
@@ -163,11 +174,14 @@
       "name": "Data Engineering",
       "level": "",
       "keywords": [
-        "Snowflake",
-        "dbt (dbt Cloud)",
         "SQL",
         "Python",
+        "dbt (dbt Cloud)",
+        "Snowflake",
         "Airflow",
+        "AWS",
+        "DuckDB",
+        "PostgreSQL",
         "Git/GitHub"
       ]
     },
@@ -175,8 +189,9 @@
       "name": "Analytics & Visualization",
       "level": "",
       "keywords": [
-        "Power BI",
         "Tableau",
+        "Power BI",
+        "Dimensional modeling",
         "Snowflake Semantic Views",
         "Power Automate"
       ]
@@ -185,9 +200,10 @@
       "name": "AI/ML & Agentic AI",
       "level": "",
       "keywords": [
-        "LLM-assisted development",
         "AI agent orchestration",
+        "LLM-assisted development",
         "Automated data validation",
+        "Reinforcement learning",
         "Skill writing"
       ]
     },
@@ -205,24 +221,23 @@
       ]
     }
   ],
-  "languages": [
-    {
-      "language": "English",
-      "fluency": "Native",
-      "icon": ""
-    },
-    {
-      "language": "Mandarin",
-      "fluency": "Limited working proficiency",
-      "icon": ""
-    },
-    {
-      "language": "Spanish",
-      "fluency": "Limited working proficiency",
-      "icon": ""
-    }
-  ],
+  "languages": [],
   "interests": [],
   "references": [],
-  "projects": []
+  "projects": [
+    {
+      "name": "Property Finance Pipeline",
+      "description": "End-to-end pipeline for rental property finances: Python ingestion of de-identified ledgers, DuckDB, dbt star schema (property, category, and date dimensions) with data tests, producing net operating income and cash flow by property for a Tableau dashboard (in progress).",
+      "highlights": [],
+      "keywords": [
+        "Python",
+        "DuckDB",
+        "dbt",
+        "Tableau"
+      ],
+      "startDate": "2026-12",
+      "url": "https://github.com/Abranum737/property-finance-pipeline",
+      "roles": []
+    }
+  ]
 }
