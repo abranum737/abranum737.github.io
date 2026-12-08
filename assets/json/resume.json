@@ -50,8 +50,10 @@
         "Designed a layered dbt architecture (staging → intermediate → mart → metrics) across 100+ models for revenue attribution, lead generation analytics, and operational reporting",
         "Architected Snowflake Semantic Views to give business teams self-service analytics with standardized metrics across revenue, traffic, conversion, and cost",
         "Built Power BI dashboards, real-time web performance dashboards, and automated monitoring systems",
-        "Led migration of legacy Python pipelines and cron jobs to dbt, improving maintainability, test coverage, and lineage documentation; optimized Airflow DAGs for data ingestion from AWS",
-        "Integrated AI agents into data engineering workflows for code review, metric validation, and anomaly detection"
+        "Led migration of legacy Python pipelines and cron jobs to dbt, improving maintainability, test coverage, and lineage documentation",
+        "Orchestrated warehouse and dashboard refreshes in Airflow, scheduling dbt jobs and Power BI dataset refreshes after upstream data landed",
+        "Orchestrated AI agents with OpenClaw and wrote agent skills encoding business context and Snowflake semantic layer usage, used for code review, metric validation, and anomaly detection",
+        "Automated recurring reports with Power Automate, later replacing them with AI agents that use custom skills to produce the same reports"
       ]
     },
     {
@@ -179,7 +181,6 @@
         "dbt (dbt Cloud)",
         "Snowflake",
         "Airflow",
-        "AWS",
         "DuckDB",
         "PostgreSQL",
         "Git/GitHub"
@@ -201,6 +202,7 @@
       "level": "",
       "keywords": [
         "AI agent orchestration",
+        "OpenClaw",
         "LLM-assisted development",
         "Automated data validation",
         "Reinforcement learning",
