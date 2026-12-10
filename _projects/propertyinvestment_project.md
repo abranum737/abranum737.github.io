@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Property Investment BI
-description: End-to-end pipeline and dashboard for rental property income, expenses, NOI, and cash flow
+description: End-to-end pipeline and dashboard for rental property NOI, profit, cash flow, and equity
 img: assets/img/select-property-management.png
 importance: 1
 category: work
@@ -20,6 +20,8 @@ mermaid:
 
 An end-to-end data pipeline and Tableau dashboard tracking the finances of five rental properties from 2022 to 2026. Ledgers from two accounting systems (Stessa and AppFolio) and bank exports, in four different layouts, are standardized, de-identified, modeled in dbt, and tested before they reach the dashboard.
 
+The dashboard answers the question a single "profit" number hides: a house can lose cash every month while still earning a profit and building equity. Each mortgage payment is split into interest, principal, and escrow, so every house gets three bottom lines: net operating income, net income, and cash flow.
+
 **Stack:** Python (pandas) · DuckDB · dbt Core · Tableau Public · GitHub
 
 ## Architecture
@@ -30,8 +32,11 @@ flowchart LR
     B --> C[(DuckDB)]
     C --> D[dbt staging<br/>types, cleanup]
     D --> E[dbt intermediate<br/>assign properties]
+    L[Loan terms<br/>seeds] --> M[Amortization<br/>schedule]
     E --> F[dbt marts<br/>star schema]
-    F --> G[Tableau dashboard]
+    M --> F
+    F --> X[Python export<br/>CSV]
+    X --> G[Tableau dashboard]
 ```
 
 ## Data model
@@ -39,19 +44,25 @@ flowchart LR
 A star schema built in dbt:
 
 - **fct_transactions**: one row per ledger transaction (about 1,600 rows), with a unique key and an `is_estimated` flag
-- **fct_property_monthly**: monthly totals by property and category, ready for the dashboard
+- **fct_mortgage_payments**: each mortgage payment split into scheduled principal, extra principal, interest, and escrow
+- **fct_pnl_lines**: every ledger line, with mortgage payments replaced by their principal, interest, and escrow parts
+- **fct_property_monthly** and **fct_property_annual**: monthly and yearly totals by property, ready for the dashboard
 - **dim_property**: one row per house, combining hand-entered attributes with dates derived from the ledger (first rent, first management fee)
-- **dim_category**: maps each category to a profit-and-loss group (revenue, operating expense, debt service, capital expenditure) with flags for net operating income and cash flow
+- **dim_category**: maps each category to a profit-and-loss group, with flags for net operating income, net income, and cash flow
 - **dim_date**: calendar table for time-based analysis
+
+Two supporting models check the mortgage math: **int_amortization_schedule** builds each loan's month-by-month schedule, and **loan_balance_check** compares it to the servicer's reported balance.
 
 ## Data quality and design decisions
 
-- **De-identification.** Tenant, contractor, and family names, street addresses, and account numbers were replaced before any data entered the repository. Property tax amounts were adjusted by 3–6% so they can't be matched to public county records.
+- **Three bottom lines.** Net operating income is rent minus operating expenses, including escrowed taxes and insurance. Net income subtracts mortgage interest. Cash flow also subtracts principal and capital expenses. Principal is kept out of net income because it's equity the owner keeps, not an expense.
+- **Amortization reconciled to the servicer.** A recursive SQL model rebuilds each loan's schedule, including extra principal payments, which lower every later month's interest. All three mortgages match their servicer statements to within a few cents.
+- **Splits that add up.** Two custom dbt tests check that each payment's principal, interest, and escrow add back to the original payment, and that splitting mortgages doesn't change any property's total.
+- **De-identification.** Tenant, contractor, and family names, street addresses, and account numbers were replaced before any data entered the repository. Property tax amounts were adjusted by 3–6% so they can't be matched to public county records. Real loan terms stay out of the public repository; example loan files with the same monthly payments let anyone run the models.
 - **No double counting.** Owner payouts from the property manager are rent minus fees, so net operating income is built from gross rent, fees, and expenses, and payouts are kept only for reconciling against the bank.
-- **Estimated rows are labeled.** Months missing from the source exports were estimated from known payouts and the 10% management fee, and every estimated row is flagged so the dashboard can style it separately.
-- **Payee-to-property mapping.** Bank transactions without a property are assigned through a dbt seed, and a warning-level test tracks how many remain unassigned.
-- **Tested.** 33 dbt tests cover keys, accepted values, relationships between facts and dimensions, and unmapped categories.
-- **Predictable ingestion.** CSV parsing uses an explicit delimiter, so semicolons inside transaction notes can't break the load on any DuckDB version.
+- **Estimated rows are labeled.** Months missing from the source exports were estimated from known payouts, the 10% management fee, policy premiums, and mortgage payments. Every estimated row is flagged, so it stays visible downstream.
+- **Payee-to-property mapping.** Bank transactions without a property are assigned through a dbt seed with date ranges, so a payee can move from one house to another over time. A warning-level test tracks how many remain unassigned.
+- **Tested.** 34 dbt tests cover keys, accepted values, relationships between facts and dimensions, unmapped categories, and the mortgage reconciliation.
 
 ## Interactive dashboard
 
@@ -61,22 +72,23 @@ A star schema built in dbt:
         <div class="tableau-container">
             <div class='tableauPlaceholder' id='viz1724290948396' style='position: relative'>
                 <noscript>
-                    <a href='#'><img alt='Dashboard 2 ' src='https://public.tableau.com/static/images/Pr/PropertyInvestmentBI/Dashboard2/1_rss.png' style='border: none' /></a>
+                    <a href='#'><img alt='Portfolio overview' src='https://public.tableau.com/static/images/Pr/PropertyInvestmentBI/Dashboard3/1_rss.png' style='border: none' /></a>
                 </noscript>
                 <object class='tableauViz' style='display:none;'>
                     <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
                     <param name='embed_code_version' value='3' />
                     <param name='site_root' value='' />
-                    <param name='name' value='PropertyInvestmentBI/Dashboard2' />
+                    <param name='name' value='PropertyInvestmentBI/Dashboard3' />
                     <param name='tabs' value='no' />
                     <param name='toolbar' value='yes' />
-                    <param name='static_image' value='https://public.tableau.com/static/images/Pr/PropertyInvestmentBI/Dashboard2/1.png' />
+                    <param name='static_image' value='https://public.tableau.com/static/images/Pr/PropertyInvestmentBI/Dashboard3/1.png' />
                     <param name='animate_transition' value='yes' />
                     <param name='display_static_image' value='yes' />
                     <param name='display_spinner' value='yes' />
                     <param name='display_overlay' value='yes' />
                     <param name='display_count' value='yes' />
                     <param name='language' value='en-US' />
+                    <param name='filter' value='publish=yes' />
                 </object>
             </div>
         </div>
@@ -86,10 +98,10 @@ A star schema built in dbt:
 ### How to use
 
 <ul>
-  <li>Click on property names to filter data for individual or multiple properties</li>
-  <li>Adjust the time slider to view data for specific periods</li>
-  <li>Use the category dropdown to focus on particular expense or income types</li>
-  <li>Hover over data points for detailed information</li>
+  <li>Choose a year in the <strong>Selected year</strong> dropdown to update the summary numbers and the house comparison</li>
+  <li>Click a house's bar and choose <strong>See house details</strong> to open its breakdown: a waterfall from rent to cash flow, monthly operating expenses, and where each mortgage payment goes</li>
+  <li>Use <strong>Back to overview</strong> to return</li>
+  <li>Hover over any bar or line for exact amounts</li>
 </ul>
 
 <style>
@@ -106,13 +118,13 @@ A star schema built in dbt:
         var divElement = document.getElementById('viz1724290948396');
         var vizElement = divElement.getElementsByTagName('object')[0];
         var containerWidth = divElement.offsetWidth;
-        var aspectRatio = 795 / 1366; // Original height / width
+        var aspectRatio = 927 / 1200; // dashboard height / width
 
         vizElement.style.width = '100%';
         vizElement.style.height = (containerWidth * aspectRatio) + 'px';
-        
+
         if (containerWidth < 500) {
-            vizElement.style.height = (containerWidth * 1.5) + 'px'; // Adjusted for very small screens
+            vizElement.style.height = (containerWidth * 1.5) + 'px'; // taller on small screens
         }
     }
 
