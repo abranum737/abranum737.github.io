@@ -111,21 +111,30 @@ Two supporting models check the mortgage math: **int_amortization_schedule** bui
         margin: 0 auto;
         overflow: hidden;
     }
+    #viz1724290948396 {
+        width: 1200px;           /* the dashboard's fixed size in Tableau */
+        height: 927px;
+        transform-origin: top left;
+    }
 </style>
 
 <script type='text/javascript'>
+    // The dashboard is a fixed 1200 x 927 in Tableau. Instead of cropping it,
+    // shrink the whole thing to fit the page column (never enlarge it).
+    var VIZ_W = 1200, VIZ_H = 927;
+
     function resizeViz() {
         var divElement = document.getElementById('viz1724290948396');
-        var vizElement = divElement.getElementsByTagName('object')[0];
-        var containerWidth = divElement.offsetWidth;
-        var aspectRatio = 927 / 1200; // dashboard height / width
+        var container = divElement.parentNode;
+        var vizElement = divElement.getElementsByTagName('object')[0] || divElement.getElementsByTagName('iframe')[0];
+        var scale = Math.min(1, container.offsetWidth / VIZ_W);
 
-        vizElement.style.width = '100%';
-        vizElement.style.height = (containerWidth * aspectRatio) + 'px';
-
-        if (containerWidth < 500) {
-            vizElement.style.height = (containerWidth * 1.5) + 'px'; // taller on small screens
+        if (vizElement) {
+            vizElement.style.width = VIZ_W + 'px';
+            vizElement.style.height = VIZ_H + 'px';
         }
+        divElement.style.transform = 'scale(' + scale + ')';
+        container.style.height = (VIZ_H * scale) + 'px';
     }
 
     var scriptElement = document.createElement('script');
@@ -133,6 +142,7 @@ Two supporting models check the mortgage math: **int_amortization_schedule** bui
     scriptElement.onload = function() {
         resizeViz();
         window.addEventListener('resize', resizeViz);
+        setTimeout(resizeViz, 1500);   // re-run once the viz iframe has loaded
     };
     var divElement = document.getElementById('viz1724290948396');
     divElement.parentNode.insertBefore(scriptElement, divElement);
