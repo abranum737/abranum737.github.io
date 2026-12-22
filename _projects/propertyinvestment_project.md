@@ -100,7 +100,7 @@ Two supporting models check the mortgage math: **int_amortization_schedule** bui
 <ul>
   <li>Choose a year in the <strong>Selected year</strong> dropdown to update the summary numbers and the house comparison</li>
   <li>Click a house's bar and choose <strong>See house details</strong> to open its breakdown: a waterfall from rent to cash flow, monthly operating expenses, and where each mortgage payment goes</li>
-  <li>Use <strong>Back to overview</strong> to return</li>
+  <li>Use the <strong>Back</strong> button on the top right to return to dashboard homepage</li>
   <li>Hover over any bar or line for exact amounts</li>
 </ul>
 
