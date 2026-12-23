@@ -4,7 +4,7 @@ title: Treadmill Marketing BI
 description: A marketing insights dashboard to visualize demographics across treadmill sales
 img: assets/img/Treadmill.png
 importance: 2
-category: work
+category: archive
 giscus_comments: false
 ---
 <!-- Treadmill PowerBI Visualization -->

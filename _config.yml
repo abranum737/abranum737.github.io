@@ -7,16 +7,17 @@ first_name: Anne
 middle_name: P.
 last_name: Branum-Jiao
 email: abranum7@gmail.com
+booking_url: https://calendly.com/abranum7/20-minute-meeting
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Welcome to my portfolio. Here you'll find my research, publications, 
-  and projects exploring NGS analysis methods, cohort dashboard organization, and GWAS research dashboard organization.
+  Annie Branum-Jiao, data and AI consulting in Austin, Texas. Clear, trustworthy business metrics
+  that your team can read and your AI tools can answer correctly: dbt, Snowflake semantic layers,
+  AI agents, and dashboards.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 
-  with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: portfolio-website # add your own keywords or leave empty
+  Data &amp; AI consulting · Austin, Texas ·
+  <a href="https://calendly.com/abranum7/20-minute-meeting">Book a 20-minute call</a>
+keywords: data consulting, analytics engineering, dbt, Snowflake, semantic layer, AI agents, Austin
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: favicon.png # orange and navy mark, in /assets/img/
 
 url: https://abranum737.github.io # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root

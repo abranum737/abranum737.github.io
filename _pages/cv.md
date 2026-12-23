@@ -1,9 +1,9 @@
 ---
 layout: cv
 permalink: /cv/
-title: cv
+title: resume
 nav: true
-nav_order: 1
+nav_order: 4
 cv_pdf: Anne-Branum-Jiao-cv.pdf
 description:
 toc:

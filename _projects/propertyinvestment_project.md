@@ -3,7 +3,7 @@ layout: page
 title: Property Investment BI
 description: End-to-end pipeline and dashboard for rental property NOI, profit, cash flow, and equity
 img: assets/img/select-property-management.png
-importance: 1
+importance: 2
 category: work
 giscus_comments: false
 mermaid:
@@ -11,6 +11,8 @@ mermaid:
   zoomable: true
 ---
 
+
+> **What this shows a client:** turning messy data from several systems into one set of numbers that reconciles to the source.
 
 <p>
   <a href="https://github.com/Abranum737/property-finance-pipeline">View the code on GitHub</a>

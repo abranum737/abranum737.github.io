@@ -12,6 +12,8 @@ mermaid:
 ---
 
 
+> **What this shows a client:** catching believable-but-wrong numbers before they reach decision-makers.
+
 <p>
   <a href="https://github.com/abranum737/austin_311_analytics">View the code on GitHub</a> ·
   <a href="https://public.tableau.com/views/Austin311Analytics/Dashboard1">Open the dashboard on Tableau Public</a> ·

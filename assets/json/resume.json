@@ -1,12 +1,11 @@
 {
   "basics": {
     "name": "Anne Branum-Jiao",
-    "title": "Data & Analytics Engineer",
+    "title": "Data & AI Consultant · Analytics Engineer",
     "image": "",
     "email": "abranum7@gmail.com",
-    "phone": "(210) 275-2797",
     "url": "https://www.linkedin.com/in/annebranumjiao",
-    "summary": "Data and analytics engineer with a foundation in biomedical research. Builds cloud data warehouses and dbt pipelines on Snowflake, designs semantic layers and dashboards that business teams use for self-service analytics, and integrates agentic AI into data validation, monitoring, and development workflows. Brings analytical rigor from 6+ years of preclinical cancer and immunology research and five peer-reviewed publications. Proficient in SQL, Python, dbt, Snowflake, Airflow, Tableau, and Power BI. MS in Data Science from UT Austin (4.0 GPA).",
+    "summary": "Data and analytics engineer who helps companies turn messy warehouse data into clear, agreed-upon metrics that people can read and AI tools can answer correctly. Builds dbt pipelines and Snowflake semantic layers, puts AI agents to work on validation, monitoring, and recurring reporting, and designs dashboards for business teams. Brings analytical rigor from six years of biomedical research and five peer-reviewed publications. MS in Data Science from UT Austin (4.0 GPA).",
     "location": {
       "address": "",
       "postalCode": "",
@@ -50,62 +49,25 @@
         "Designed a layered dbt architecture (staging → intermediate → mart → metrics) across 100+ models for revenue attribution, lead generation analytics, and operational reporting",
         "Architected Snowflake Semantic Views to give business teams self-service analytics with standardized metrics across revenue, traffic, conversion, and cost",
         "Built Power BI dashboards, real-time web performance dashboards, and automated monitoring systems",
+        "Partnered with the CEO to set up version control for Power BI reports, so dashboard changes were tracked and reviewed like code",
         "Led migration of legacy Python pipelines and cron jobs to dbt, improving maintainability, test coverage, and lineage documentation",
         "Orchestrated warehouse and dashboard refreshes in Airflow, scheduling dbt jobs and Power BI dataset refreshes after upstream data landed",
-        "Orchestrated AI agents with OpenClaw and wrote agent skills encoding business context and Snowflake semantic layer usage, used for code review, metric validation, and anomaly detection",
+        "Wrote and maintained agent skills encoding business context and Snowflake semantic layer usage, including contributions to the company's shared data-analysis and dbt-development skills, integrated into the company-wide AI assistant; agents used Semantic Views as their source of truth, ran with read-only access, and proposed changes only through reviewed pull requests",
         "Automated recurring reports with Power Automate, later replacing them with AI agents that use custom skills to produce the same reports"
       ]
     },
     {
-      "name": "Audie L. Murphy VA Hospital/UTHSCSA",
-      "position": "Research Assistant (part-time)",
-      "url": "https://uthscsa.edu/",
-      "startDate": "2021-12-02",
-      "endDate": "2026-07-01",
-      "summary": "Developed analytics dashboards and supported publication, grant writing, and NIH submissions for a clinical research group.",
-      "highlights": [
-        "Developed dashboards in Power BI and Tableau for cohort demographics, recruitment, and budget management",
-        "Designed publication figures in Adobe Illustrator from R-generated plots and organized figures, legends, and main texts",
-        "Assisted in grant writing, experimental design, SOP development, and NIH form submissions"
-      ]
-    },
-    {
-      "name": "Molecular Templates",
-      "position": "Senior Associate Scientist",
-      "url": "https://www.mtem.com/",
-      "startDate": "2021-12-01",
-      "endDate": "2023-07-01",
-      "summary": "Led the lab's move to a centralized data system, wrote IND filing sections, designed experiments, and analyzed datasets.",
-      "highlights": [
-        "Led migration of Manufacturing, Discovery, Regulatory, and R&D teams from Box and Google Sheets to Benchling, a PostgreSQL-backed system of record; maintained entity-relationship diagrams for samples, antibodies, and compounds",
-        "Generated and analyzed fluorescent and live-cell microscopy, flow cytometry, and cell-based assay data",
-        "Developed protocols, trained new lab personnel, and analyzed datasets using SQL, Python, R, and Prism"
-      ]
-    },
-    {
-      "name": "Audie L. Murphy VA Hospital/UTHSCSA",
-      "position": "Research Assistant",
-      "url": "https://www.va.gov/south-texas-health-care/locations/audie-l-murphy-memorial-veterans-hospital/",
+      "name": "Molecular Templates · Audie L. Murphy VA Hospital / UT Health San Antonio",
+      "position": "Biomedical Research Scientist",
+      "url": "",
       "startDate": "2017-11-01",
-      "endDate": "2021-12-01",
-      "summary": "Conducted clinical immunology and infectious disease research, focusing on various conditions using advanced laboratory techniques.",
+      "endDate": "2026-07-01",
+      "summary": "Preclinical cancer and clinical immunology research, plus analytics and reporting for a clinical research group. Co-authored five peer-reviewed papers.",
       "highlights": [
-        "Researched Covid-19, HIV, AIDS, allergy, and asthma using flow cytometry, ELISA, qPCR, and cytokine multiplex",
-        "Analyzed results using flowjo and automated tasks with Python",
-        "Managed patient sample processing, storage, and logging"
-      ]
-    },
-    {
-      "name": "UTSA/SwRI",
-      "position": "Undergraduate Research Assistant",
-      "url": "https://www.utsa.edu/",
-      "startDate": "2012-02-01",
-      "endDate": "2015-05-01",
-      "summary": "Conducted research on active galaxies and tested imaging hardware for space applications.",
-      "highlights": [
-        "Developed an online database for active galactic nuclei (AGN) observations",
-        "Used web scraping in Python to catalog galaxy information",
-        "Tested and optimized imaging hardware for satellite use"
+        "Led migration of Manufacturing, Discovery, Regulatory, and R&D teams from Box and Google Sheets to Benchling, a centralized lab data system",
+        "Developed Power BI and Tableau dashboards for cohort demographics, recruitment, and budget management",
+        "Analyzed flow cytometry, microscopy, and cell-based assay data using SQL, Python, R, and Prism",
+        "Wrote IND filing sections and supported grant writing and NIH submissions"
       ]
     }
   ],
@@ -173,6 +135,19 @@
   ],
   "skills": [
     {
+      "name": "AI Agents & Semantic Layers",
+      "level": "",
+      "keywords": [
+        "Snowflake Semantic Views",
+        "AI agent orchestration",
+        "Agent skill writing",
+        "OpenClaw",
+        "Automated data validation",
+        "LLM-assisted development",
+        "Reinforcement learning"
+      ]
+    },
+    {
       "name": "Data Engineering",
       "level": "",
       "keywords": [
@@ -193,20 +168,7 @@
         "Tableau",
         "Power BI",
         "Dimensional modeling",
-        "Snowflake Semantic Views",
         "Power Automate"
-      ]
-    },
-    {
-      "name": "AI/ML & Agentic AI",
-      "level": "",
-      "keywords": [
-        "AI agent orchestration",
-        "OpenClaw",
-        "LLM-assisted development",
-        "Automated data validation",
-        "Reinforcement learning",
-        "Skill writing"
       ]
     },
     {
@@ -228,8 +190,22 @@
   "references": [],
   "projects": [
     {
+      "name": "Austin 311 Response Times",
+      "description": "Incremental Python ingestion of 1.2M City of Austin 311 requests, a tested dbt warehouse on DuckDB with a semantic layer, and a Tableau Public dashboard, with every KPI reconciled against an independent calculation.",
+      "highlights": [],
+      "keywords": [
+        "Python",
+        "DuckDB",
+        "dbt",
+        "Tableau"
+      ],
+      "startDate": "2026-09",
+      "url": "https://github.com/abranum737/austin_311_analytics",
+      "roles": []
+    },
+    {
       "name": "Property Finance Pipeline",
-      "description": "End-to-end pipeline for rental property finances: Python ingestion of de-identified ledgers, DuckDB, dbt star schema (property, category, and date dimensions) with data tests, producing net operating income and cash flow by property for a Tableau dashboard (in progress).",
+      "description": "End-to-end pipeline for rental property finances: Python ingestion of de-identified ledgers, DuckDB, dbt star schema (property, category, and date dimensions) with data tests, producing net operating income and cash flow by property for a Tableau dashboard.",
       "highlights": [],
       "keywords": [
         "Python",
