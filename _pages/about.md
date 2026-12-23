@@ -15,7 +15,7 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">See services</a>
 </div>
 <div class="hero-photo">
-<img src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Annie Branum-Jiao" width="230" height="288" loading="eager">
+{% include figure.liquid loading="eager" path="assets/img/headshot.jpg" class="hero-headshot" sizes="230px" alt="Annie Branum-Jiao" %}
 </div>
 </div>
 </section>
@@ -24,7 +24,7 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <div class="band-inner stats-grid">
 <div><div class="stat-number" data-count="100" data-suffix="+">100+</div><div class="stat-label">data models built and maintained in production</div></div>
 <div><div class="stat-number">Millions</div><div class="stat-label">of rows a day through production pipelines I built and ran</div></div>
-<div><div class="stat-number" data-count="6" data-suffix=" yrs">6 yrs</div><div class="stat-label">as a research scientist before data</div></div>
+<div><div class="stat-number" data-count="6" data-suffix=" yrs">6 yrs</div><div class="stat-label">as a research scientist, working with lab data</div></div>
 </div>
 </section>
 
@@ -33,7 +33,7 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <div class="eyebrow">Problems I solve</div>
 <h2>Most AI projects don't get stuck on the AI. They get stuck on the data.</h2>
 <p class="lead-soft">Revenue is one number in one report and a different number in another. Only one analyst knows how a metric is calculated. The chatbot gives a confident answer that's just wrong. That's the part I fix. Tap a card to see how.</p>
-<div class="card-grid">
+<div class="card-grid flips">
 <button type="button" class="flip-card lift" aria-expanded="false">
 <span class="bar"></span>
 <span class="title">Teams arguing over what a number means</span>
@@ -97,10 +97,10 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <div class="eyebrow">How it works</div>
 <h2>No surprise invoices.</h2>
 <div class="card-grid steps">
-<button type="button" class="step is-open" aria-expanded="true"><span class="num">1</span><span class="step-title">Intro call</span><span class="when">20 minutes, free</span><span class="detail">You tell me what's going on with your data. I tell you honestly whether I can help.</span></button>
-<button type="button" class="step" aria-expanded="false"><span class="num">2</span><span class="step-title">Proposal</span><span class="when">Within a few days</span><span class="detail">A short written scope: what I'll deliver, when, and one fixed price.</span></button>
-<button type="button" class="step" aria-expanded="false"><span class="num">3</span><span class="step-title">The work</span><span class="when">2–10 weeks</span><span class="detail">Weekly check-ins, and progress you can see in your own tools the whole way.</span></button>
-<button type="button" class="step" aria-expanded="false"><span class="num">4</span><span class="step-title">Handoff</span><span class="when">Yours to keep</span><span class="detail">Code, definitions, dashboards and AI instructions in your version control. Nothing depends on me to keep running.</span></button>
+<button type="button" class="step is-open" aria-expanded="true"><span class="head"><span class="num">1</span><span class="step-title">Intro call</span></span><span class="when">20 minutes, free</span><span class="detail">You tell me what's going on with your data. I tell you honestly whether I can help.</span></button>
+<button type="button" class="step" aria-expanded="false"><span class="head"><span class="num">2</span><span class="step-title">Proposal</span></span><span class="when">Within a few days</span><span class="detail">A short written scope: what I'll deliver, when, and one fixed price.</span></button>
+<button type="button" class="step" aria-expanded="false"><span class="head"><span class="num">3</span><span class="step-title">The work</span></span><span class="when">2–10 weeks</span><span class="detail">Weekly check-ins, and progress you can see in your own tools the whole way.</span></button>
+<button type="button" class="step" aria-expanded="false"><span class="head"><span class="num">4</span><span class="step-title">Handoff</span></span><span class="when">Yours to keep</span><span class="detail">Code, definitions, dashboards and AI instructions in your version control. Nothing depends on me to keep running.</span></button>
 </div>
 <div class="works-with">
 <span class="label">Works with</span>
@@ -140,7 +140,7 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <section class="band hero cta-band">
 <div class="band-inner">
 <h2>Ready for one version of your numbers?</h2>
-<p>Before data, I spent six years as a research scientist, so checking where a number came from is pretty much a habit at this point. I only take on a few projects at a time.</p>
+<p>I spent six years as a research scientist working with lab data, so checking where a number came from, and understanding what it means in the bigger picture, is pretty much a habit at this point. I only take on a few projects at a time.</p>
 <a class="btn btn-primary" href="{{ site.booking_url }}">Book a 20-minute call</a>
 </div>
 </section>

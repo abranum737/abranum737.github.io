@@ -50,7 +50,7 @@ Every project starts with a free 20-minute call and ends with work your team own
 
 ### How I work
 
-<div class="card-grid">
+<div class="card-grid steps">
 <div class="pkg-card"><span class="badge-start">1</span><h3>Intro call</h3><p>20 minutes, free. You tell me what's going on; I tell you honestly whether I can help.</p></div>
 <div class="pkg-card"><span class="badge-start">2</span><h3>Proposal</h3><p>A short written scope with what I'll deliver, when, and one fixed price.</p></div>
 <div class="pkg-card"><span class="badge-start">3</span><h3>The work</h3><p>Weekly check-ins, and progress you can see in your own tools the whole way.</p></div>
