@@ -69,7 +69,7 @@ Every number on the dashboard is reconciled against an independent calculation f
 
 - A calculation stored as a whole number silently dropped decimals, so a +0.4% change in median hours showed as "no change."
 - A missing pair of parentheses turned a 1.2-point drop in closure rate into a 98.5-point drop.
-- The "top 15 request types" ranking ran before the year filter, so a type with 2 requests made the list.
+- The "top request types" ranking ran before the year filter, so a type with 2 requests made the list.
 - A filter removed from the dashboard view kept filtering its chart, showing one district's median as 1,647 hours instead of 214.
 
 Each one is now fixed, and the reconciliation runs after every refresh.
