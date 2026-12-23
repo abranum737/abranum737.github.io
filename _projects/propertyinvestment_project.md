@@ -11,7 +11,6 @@ mermaid:
   zoomable: true
 ---
 
-
 > **What this shows a client:** turning messy data from several systems into one set of numbers that reconciles to the source.
 
 <p>

@@ -7,6 +7,7 @@ importance: 2
 category: archive
 giscus_comments: false
 ---
+
 <!-- Treadmill PowerBI Visualization -->
 <iframe title="treadmill_data" width="600" height="373.5" src="https://app.powerbi.com/view?r=eyJrIjoiOWI2OTg3YjEtMTgzZC00ZjBjLWEwZDItZDYyMmM3Y2RmZTU0IiwidCI6IjMxZDdlMmE1LWJkZDgtNDE0ZS05ZTk3LWJlYTk5OGViZGZlMSIsImMiOjN9" frameborder="0" allowFullScreen="true"></iframe>
 <h2>Treadmill Marketing Dashboard</h2>
@@ -30,7 +31,6 @@ giscus_comments: false
 
   <li>The <strong>Correlation-Pvalues Dashboard</strong> displays a heatmap that visualizes correlations between demographics and treadmill types. P-values are also provided to assess statistical significance across demographic groups.</li>
 </ul>
-
 
 <h3>Key Features:</h3>
 

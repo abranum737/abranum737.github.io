@@ -150,39 +150,17 @@
     {
       "name": "Data Engineering",
       "level": "",
-      "keywords": [
-        "SQL",
-        "Python",
-        "dbt (dbt Cloud)",
-        "Snowflake",
-        "Airflow",
-        "DuckDB",
-        "PostgreSQL",
-        "Git/GitHub"
-      ]
+      "keywords": ["SQL", "Python", "dbt (dbt Cloud)", "Snowflake", "Airflow", "DuckDB", "PostgreSQL", "Git/GitHub"]
     },
     {
       "name": "Analytics & Visualization",
       "level": "",
-      "keywords": [
-        "Tableau",
-        "Power BI",
-        "Dimensional modeling",
-        "Power Automate"
-      ]
+      "keywords": ["Tableau", "Power BI", "Dimensional modeling", "Power Automate"]
     },
     {
       "name": "Scientific Computing",
       "level": "",
-      "keywords": [
-        "R",
-        "PyTorch",
-        "Java",
-        "GraphPad PRISM",
-        "FlowJo",
-        "LabVIEW",
-        "Mathematica"
-      ]
+      "keywords": ["R", "PyTorch", "Java", "GraphPad PRISM", "FlowJo", "LabVIEW", "Mathematica"]
     }
   ],
   "languages": [],
@@ -193,12 +171,7 @@
       "name": "Austin 311 Response Times",
       "description": "Incremental Python ingestion of 1.2M City of Austin 311 requests, a tested dbt warehouse on DuckDB with a semantic layer, and a Tableau Public dashboard, with every KPI reconciled against an independent calculation.",
       "highlights": [],
-      "keywords": [
-        "Python",
-        "DuckDB",
-        "dbt",
-        "Tableau"
-      ],
+      "keywords": ["Python", "DuckDB", "dbt", "Tableau"],
       "startDate": "2026-09",
       "url": "https://github.com/abranum737/austin_311_analytics",
       "roles": []
@@ -207,12 +180,7 @@
       "name": "Property Finance Pipeline",
       "description": "End-to-end pipeline for rental property finances: Python ingestion of de-identified ledgers, DuckDB, dbt star schema (property, category, and date dimensions) with data tests, producing net operating income and cash flow by property for a Tableau dashboard.",
       "highlights": [],
-      "keywords": [
-        "Python",
-        "DuckDB",
-        "dbt",
-        "Tableau"
-      ],
+      "keywords": ["Python", "DuckDB", "dbt", "Tableau"],
       "startDate": "2026-12",
       "url": "https://github.com/Abranum737/property-finance-pipeline",
       "roles": []
