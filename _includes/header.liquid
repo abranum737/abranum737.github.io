@@ -108,6 +108,12 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.booking_url %}
+            <!-- Book a call -->
+            <li class="nav-item nav-cta-item">
+              <a class="btn btn-primary nav-cta" href="{{ site.booking_url }}">Book a call</a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

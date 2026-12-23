@@ -11,6 +11,7 @@ mermaid:
   zoomable: true
 ---
 
+> **What this shows a client:** catching believable-but-wrong numbers before they reach decision-makers.
 
 <p>
   <a href="https://github.com/abranum737/austin_311_analytics">View the code on GitHub</a> ·
@@ -42,8 +43,8 @@ flowchart LR
 
 ## Data model
 
-- **stg_311__service_requests**: one row per request. The API returns a request again every time it changes, so staging keeps only the latest version of each.
-- **int_service_requests__enriched**: adds the City's October–September fiscal year, hours to resolve, and data-quality flags
+- **stg_311\_\_service_requests**: one row per request. The API returns a request again every time it changes, so staging keeps only the latest version of each.
+- **int_service_requests\_\_enriched**: adds the City's October–September fiscal year, hours to resolve, and data-quality flags
 - **fct_service_requests**: one row per request, built incrementally
 - **dim_request_types**: one row per request type (about 400), with first and last dates seen
 - **agg_daily_requests**: day × district × department × request type × intake channel. It stores total hours and counts rather than averages, so any roll-up stays correct.
@@ -55,7 +56,7 @@ flowchart LR
 
 - **Append-only landing, dedupe in dbt.** Every version of a request lands as-is; staging keeps the latest. Ingestion stays simple, replayable, and auditable.
 - **Incremental extraction by watermark.** Each run pulls only records updated since the latest update date already landed.
-- **Complete history starts in FY2023.** Because extraction is keyed on *updated* date, earlier years only contain old requests that happened to change later. FY2022 shows about 184,000 requests against about 341,000 in FY2023, so the dashboard starts at FY2023 instead of showing partial years as a real trend.
+- **Complete history starts in FY2023.** Because extraction is keyed on _updated_ date, earlier years only contain old requests that happened to change later. FY2022 shows about 184,000 requests against about 341,000 in FY2023, so the dashboard starts at FY2023 instead of showing partial years as a real trend.
 - **The ice storm is annotated, not removed.** The February 2023 storm drove both FY2023's request volume and its median. Removing it would make FY2023 look normal; leaving it unmarked would flatten every other month. The trend chart caps the y-axis and labels the spike.
 - **Placeholder coordinates.** About 900 requests a year, mostly street light reports without an address, share a dummy location in the Pacific Ocean. They're kept out of the map but counted everywhere else.
 - **Flag bad data, don't drop it.** Requests with a close date before their create date stay in the data and are excluded only from resolution-time metrics.

@@ -3,8 +3,8 @@ layout: page
 title: GWAS information with publications dashboard
 description: This dashboard organizes over 170k genes by snp, disease category, or search term.
 img: assets/img/GWAS.png
-importance: 4
-category: work
+importance: 3
+category: archive
 ---
 
 <!-- Gene Information Publication Tableau Dashboard -->

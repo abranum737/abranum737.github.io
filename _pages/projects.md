@@ -1,11 +1,11 @@
 ---
 layout: page
-title: projects
+title: work
 permalink: /projects/
-description: A collection of recent projects for work and for fun
+description: Case studies in pipelines, metrics, and dashboards
 nav: true
 nav_order: 2
-display_categories: [work, fun]
+display_categories: [work]
 horizontal: false
 ---
 

@@ -3,7 +3,7 @@ layout: page
 permalink: /repositories/
 title: repositories
 description: Code behind my data projects
-nav: true
+nav: false
 nav_order: 3
 
 repos:
@@ -12,7 +12,7 @@ repos:
     description: >
       Multi-step Python pipeline that converts ClinVar exports into a combined dataset,
       groups variants by gene, scrapes dbSNP for linked publications across ~130k SNPs
-      (with caching), and pulls GWAS p-values. Feeds my GWAS research dashboard.
+      (with caching), and pulls GWAS p-values.
     tags: [Python, ETL, Web scraping, Genomics]
   - name: Clinical Trial Change Tracker
     repo: abranum737/clinicaltrialsearch

@@ -54,7 +54,6 @@ category: fun
 
 <h2>Digital Artwork</h2>
 
-
 <h2>Pathways for Cancer Theraputics</h2>
 
 <div class="row">

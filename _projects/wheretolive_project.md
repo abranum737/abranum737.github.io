@@ -4,7 +4,7 @@ title: Where to Live
 description: PowerBI dashboard exploring living locations
 img: assets/img/wheretolive.png
 importance: 3
-category: work
+category: archive
 related_publications: false
 ---
 
