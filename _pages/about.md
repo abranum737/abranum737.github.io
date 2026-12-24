@@ -15,7 +15,7 @@ description: Data and AI consulting in Austin, Texas. One version of your number
 <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">See services</a>
 </div>
 <div class="hero-photo">
-{% include figure.liquid loading="eager" path="assets/img/headshot.jpg" class="hero-headshot" sizes="230px" alt="Annie Branum-Jiao" %}
+<img src="{{ '/assets/img/headshot-hero.jpg' | relative_url }}" alt="Annie Branum-Jiao" width="230" height="293" loading="eager">
 </div>
 </div>
 </section>
